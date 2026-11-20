@@ -1,0 +1,23 @@
+nav a {
+    margin-right: 12px;
+}
+
+nav {
+    display: flex;
+    gap: 12px;
+    margin: 0 0 16px;
+}
+
+nav a {
+    padding: 6px 12px;
+    background: #ffffff;
+    color: #209d1e;
+    text-decoration: none;
+    border: 2px solid #209d1e;
+    border-radius: 3px;
+}
+
+nav a:hover {
+    background: #209d1e;
+    color: #ffffff;
+}
