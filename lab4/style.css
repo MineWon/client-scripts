@@ -1,0 +1,144 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 0 16px;
+    background: #ffffff;
+    color: #3d2200;
+}
+
+h1 {
+    margin: 0 0 16px;
+    color: #c24e00;
+}
+
+h2 {
+    color: #c24e00;
+}
+
+label {
+    display: block;
+    margin: 16px 0 6px;
+}
+
+.message {
+    min-height: 48px;
+    margin: 0 0 24px;
+    padding: 10px 14px;
+    border-left: 4px solid transparent;
+}
+
+.message.success {
+    background: #e6f4ea;
+    border-left-color: #1b7f3b;
+    color: #1b7f3b;
+}
+
+.message.warning {
+    background: #fff3d6;
+    border-left-color: #a15c00;
+    color: #7a4500;
+}
+
+.message.error {
+    background: #fbe9e7;
+    border-left-color: #b3261e;
+    color: #b3261e;
+}
+
+button {
+    padding: 6px 12px;
+    cursor: pointer;
+    border: 1px solid #c24e00;
+    border-radius: 4px;
+    background: #fff;
+    color: #c24e00;
+}
+
+button:hover {
+    background: #ffe9d1;
+}
+
+form button {
+    align-self: flex-start;
+    background: #e8650a;
+    border-color: #e8650a;
+    color: #fff;
+}
+
+form button:hover {
+    background: #c24e00;
+}
+
+.filters {
+    display: flex;
+    gap: 6px;
+}
+
+.filter-btn.active {
+    background: #c24e00;
+    color: #fff;
+    font-weight: bold;
+}
+
+ul {
+    margin: 16px 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+li {
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border: 1px solid #f0b070;
+    border-left: 4px solid #e8650a;
+    border-radius: 4px;
+    background: #fff8f0;
+}
+
+li h3 {
+    margin: 0 0 6px;
+}
+
+li p {
+    margin: 0 0 8px;
+}
+
+li button {
+    margin-right: 6px;
+}
+
+li.read {
+    border-left-color: #b0a090;
+}
+
+li.read h3 {
+    text-decoration: line-through;
+    color: #8a7a6a;
+}
+
+li.empty {
+    font-style: italic;
+    border-left-color: #f0b070;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+input {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #e8a060;
+    border-radius: 4px;
+}
+
+input:focus {
+    outline: 2px solid #e8650a;
+}
