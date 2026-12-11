@@ -1,0 +1,115 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 0 16px;
+    background: #ffffff;
+    color: #1f1840;
+}
+
+h1 {
+    margin: 0 0 16px;
+    color: #5b3cc4;
+}
+
+h2 {
+    color: #5b3cc4;
+}
+
+label {
+    display: block;
+    margin: 0 0 6px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.controls div {
+    flex: 1;
+    min-width: 160px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #a99ae0;
+    border-radius: 4px;
+    background: #fff;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #7a5af0;
+}
+
+button {
+    padding: 6px 12px;
+    cursor: pointer;
+    border: 1px solid #5b3cc4;
+    border-radius: 4px;
+    background: #fff;
+    color: #5b3cc4;
+}
+
+button:hover {
+    background: #eee8ff;
+}
+
+#counter {
+    color: #6b6390;
+}
+
+ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin: 16px 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.card {
+    padding: 10px 12px;
+    border: 1px solid #c9bdf5;
+    border-top: 4px solid #7a5af0;
+    border-radius: 4px;
+    background: #f7f4ff;
+}
+
+.card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.card p {
+    margin: 0 0 6px;
+}
+
+.card .category {
+    color: #6b6390;
+    font-size: 14px;
+}
+
+.card .price {
+    font-weight: bold;
+    color: #5b3cc4;
+}
+
+li.empty {
+    grid-column: 1 / -1;
+    padding: 10px 12px;
+    font-style: italic;
+    border: 1px solid #c9bdf5;
+    border-left: 4px solid #a99ae0;
+    border-radius: 4px;
+    background: #f7f4ff;
+}
