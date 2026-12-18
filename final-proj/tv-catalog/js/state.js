@@ -14,7 +14,7 @@ export function persist() {
   return ok;
 }
 
-/** Перечитать личный список из localStorage (после изменений в другой вкладке). Фильтры у каждой вкладки свои. */
+// Перечитать личный список из localStorage (после изменений в другой вкладке)
 export function reload() {
   state.list = load().list;
 }

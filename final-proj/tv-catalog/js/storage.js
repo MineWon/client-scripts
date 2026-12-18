@@ -42,7 +42,6 @@ function cleanFilters(filters) {
   };
 }
 
-/** Читает данные из localStorage; повреждённый JSON и значения неверного типа заменяет значениями по умолчанию. */
 export function load() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -54,7 +53,7 @@ export function load() {
   }
 }
 
-/** @returns {boolean} удалось ли сохранить (хранилище может быть переполнено или недоступно) */
+// удалось ли сохранить 
 export function save(data) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));

@@ -28,7 +28,7 @@ const catalog = { shows: [], status: 'idle', error: '', apiPage: 0, hasMore: tru
 let currentTab = 'catalog';
 let controller = null;
 
-/* ---------- Загрузка данных ---------- */
+// Загрузка данных 
 
 async function loadCatalog({ more = false } = {}) {
   controller?.abort();
@@ -72,7 +72,7 @@ async function loadCatalog({ more = false } = {}) {
   renderCatalog();
 }
 
-/* ---------- Фильтрация и сортировка ---------- */
+// Фильтрация и сортировка
 
 function visibleShows() {
   const { genre, minRating, sort } = state.filters;
@@ -86,7 +86,7 @@ function visibleShows() {
   return items;
 }
 
-/* ---------- Рендер ---------- */
+// Рендер 
 
 function renderCatalog() {
   clear(dom.grid);
@@ -166,7 +166,7 @@ function openModal(show) {
   openShowModal(show, refresh);
 }
 
-/* ---------- Инициализация фильтров ---------- */
+// Инициализация фильтров
 
 function fillSelect(select, options, current) {
   select.append(...options.map(([value, label]) => el('option', { value, text: label, selected: String(current) === String(value) })));
