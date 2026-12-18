@@ -1,7 +1,6 @@
 import { STATUS_LABELS, NOTE_MAX } from './constants.js';
 
 
-//обертка для отложенного вызова fngtht
 export function debounce(fn, ms) {
   let timer;
   return (...args) => {

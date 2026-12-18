@@ -1,10 +1,6 @@
 import { el } from '../utils.js';
 import { STATUS_LABELS } from '../constants.js';
 
-/**
- * Карточка шоу. `show` — нормализованный объект из api.js или запись из «Моего списка».
- * Если передан `entry`, показываем статус; с `showNote` — ещё оценку и заметку пользователя.
- */
 export function createCard(show, { entry = null, onOpen, showNote = false } = {}) {
   const poster = show.image
     ? el('img', { src: show.image, alt: `Постер: ${show.name}`, loading: 'lazy', width: 210, height: 295 })
