@@ -5,6 +5,27 @@ import { createCard } from './card.js';
 
 let statusFilter = 'all';
 
+/**
+ * Запись списка хранит только часть данных шоу, а её поля `status` и `rating` — личные
+ * (статус просмотра и оценка пользователя), а не данные TVMaze. Поэтому для карточки и окна
+ * из записи строится отдельный объект «шоу»; недостающее окно дозагружает из API (`partial`).
+ */
+function entryToShow(entry) {
+  return {
+    id: entry.id,
+    name: entry.name,
+    image: entry.image,
+    imageLarge: entry.image,
+    genres: entry.genres,
+    year: entry.year,
+    rating: null,
+    status: '',
+    network: '',
+    summary: '',
+    partial: true,
+  };
+}
+
 export function renderMyList(root, { onOpen }) {
   clear(root);
   const entries = listEntries().sort((a, b) => b.updatedAt - a.updatedAt);
@@ -39,6 +60,6 @@ export function renderMyList(root, { onOpen }) {
     return;
   }
   root.append(
-    el('div', { class: 'grid' }, visible.map((entry) => createCard({ ...entry, rating: null }, { entry: getEntry(entry.id), onOpen: () => onOpen(entry), showNote: true }))),
+    el('div', { class: 'grid' }, visible.map((entry) => createCard(entryToShow(entry), { entry: getEntry(entry.id), onOpen, showNote: true }))),
   );
 }

@@ -19,27 +19,29 @@ export function openShowModal(show, onChange) {
   controller = new AbortController();
   clear(body);
 
-  const info = el(
-    'div',
-    { class: 'modal-info' },
-    el('h2', { id: 'modal-title', text: show.name }),
-    el('p', { class: 'meta', text: [show.year, show.genres.join(', '), show.network, show.status].filter(Boolean).join(' · ') }),
-    typeof show.rating === 'number' ? el('p', { class: 'rating-line', text: `★ ${show.rating.toFixed(1)} на TVMaze` }) : null,
-    el('div', { class: 'summary' }, show.summary ? sanitizeHtml(show.summary) : el('p', { text: 'Описание отсутствует.' })),
-  );
-
-  const header = el(
-    'div',
-    { class: 'modal-head' },
-    show.imageLarge ? el('img', { src: show.imageLarge, alt: `Постер: ${show.name}`, class: 'modal-poster' }) : null,
-    info,
-  );
-
   const episodesBox = el('section', { class: 'episodes' });
-  body.append(header, buildForm(show, onChange), episodesBox);
+  body.append(buildHeader(show), buildForm(show, onChange), episodesBox);
   loadEpisodes(show, episodesBox);
 
   if (!dialog.open) dialog.showModal();
+}
+
+function buildHeader(show) {
+  // у неполного шоу (из «Моего списка») описания пока нет — ничего не пишем, пока не пришёл ответ API
+  const summary = show.summary ? sanitizeHtml(show.summary) : show.partial ? null : el('p', { text: 'Описание отсутствует.' });
+  return el(
+    'div',
+    { class: 'modal-head' },
+    show.imageLarge ? el('img', { src: show.imageLarge, alt: `Постер: ${show.name}`, class: 'modal-poster' }) : null,
+    el(
+      'div',
+      { class: 'modal-info' },
+      el('h2', { id: 'modal-title', text: show.name }),
+      el('p', { class: 'meta', text: [show.year, show.genres.join(', '), show.network, show.status].filter(Boolean).join(' · ') }),
+      typeof show.rating === 'number' ? el('p', { class: 'rating-line', text: `★ ${show.rating.toFixed(1)} на TVMaze` }) : null,
+      el('div', { class: 'summary' }, summary),
+    ),
+  );
 }
 
 async function loadEpisodes(show, box) {
@@ -48,11 +50,10 @@ async function loadEpisodes(show, box) {
     const details = await getShowDetails(show.id, { signal: controller.signal });
     clear(box);
 
-    // дозаполняем описание из ответа API
-    const summaryBox = body.querySelector('.summary');
-    if (!show.summary && details.summary && summaryBox) {
-      clear(summaryBox);
-      summaryBox.append(sanitizeHtml(details.summary));
+    // Шоу из «Моего списка» неполное (нет рейтинга, статуса, сети, описания), а в списке TVMaze описания может не быть —
+    // достраиваем заголовок по ответу API
+    if (show.partial || (!show.summary && details.summary)) {
+      body.querySelector('.modal-head')?.replaceWith(buildHeader({ ...details, imageLarge: show.imageLarge || details.imageLarge }));
     }
     box.append(el('h3', { text: 'Эпизоды' }));
     if (!details.episodes.length) {

@@ -2,7 +2,7 @@ import { state, persist, reload, getEntry, listEntries } from './state.js';
 import { STORAGE_KEY } from './storage.js';
 import * as api from './api.js';
 import { debounce, el, clear } from './utils.js';
-import { GENRES, SORTS, RATINGS, PAGE_SIZE, SEARCH_MIN } from './constants.js';
+import { GENRES, SORTS, RATINGS, PAGE_SIZE, SEARCH_MIN, QUERY_MAX } from './constants.js';
 import { createCard } from './ui/card.js';
 import { openShowModal } from './ui/modal.js';
 import { renderMyList } from './ui/mylist.js';
@@ -190,7 +190,7 @@ function onFilterChange() {
 }
 
 const onQueryInput = debounce(() => {
-  state.filters.query = dom.query.value.slice(0, 80);
+  state.filters.query = dom.query.value.slice(0, QUERY_MAX);
   persist();
   catalog.page = 1;
   loadCatalog();

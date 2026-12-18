@@ -37,3 +37,4 @@ export const RATINGS = [0, 5, 6, 7, 8, 9];
 export const PAGE_SIZE = 24;
 export const NOTE_MAX = 300;
 export const SEARCH_MIN = 2;
+export const QUERY_MAX = 80;

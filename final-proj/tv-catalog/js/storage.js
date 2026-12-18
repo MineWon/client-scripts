@@ -1,4 +1,4 @@
-import { STATUS_LABELS } from './constants.js';
+import { STATUS_LABELS, GENRES, SORTS, RATINGS, QUERY_MAX } from './constants.js';
 
 export const STORAGE_KEY = 'tvcatalog:v1';
 
@@ -28,17 +28,27 @@ function cleanList(list) {
   return result;
 }
 
-/** Читает данные из localStorage; при повреждённом JSON возвращает значения по умолчанию. */
+const pick = (value, allowed, fallback) => (typeof value === 'string' && Object.hasOwn(allowed, value) ? value : fallback);
+
+// Фильтры из хранилища могли быть изменены вручную: берём только допустимые значения нужного типа
+function cleanFilters(filters) {
+  const base = defaults().filters;
+  const f = filters && typeof filters === 'object' ? filters : {};
+  return {
+    query: typeof f.query === 'string' ? f.query.slice(0, QUERY_MAX) : base.query,
+    genre: pick(f.genre, GENRES, base.genre),
+    minRating: RATINGS.includes(f.minRating) ? f.minRating : base.minRating,
+    sort: pick(f.sort, SORTS, base.sort),
+  };
+}
+
+/** Читает данные из localStorage; повреждённый JSON и значения неверного типа заменяет значениями по умолчанию. */
 export function load() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaults();
     const data = JSON.parse(raw);
-    const base = defaults();
-    return {
-      list: cleanList(data?.list),
-      filters: { ...base.filters, ...(data?.filters && typeof data.filters === 'object' ? data.filters : {}) },
-    };
+    return { list: cleanList(data?.list), filters: cleanFilters(data?.filters) };
   } catch {
     return defaults();
   }
