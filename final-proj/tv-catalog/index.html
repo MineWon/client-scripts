@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://static.tvmaze.com data:; connect-src https://api.tvmaze.com; style-src 'self'; script-src 'self'">
+  <title>Каталог фильмов</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Каталог фильмов</h1>
+    <nav class="tabs" role="tablist" aria-label="Разделы">
+      <button class="tab active" role="tab" data-tab="catalog" aria-selected="true">Каталог</button>
+      <button class="tab" role="tab" data-tab="mylist" aria-selected="false">Мой список <span id="mylist-count" class="count">0</span></button>
+      <button class="tab" role="tab" data-tab="stats" aria-selected="false">Статистика</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-catalog" class="view" aria-label="Каталог">
+      <form id="filters" class="filters" role="search" autocomplete="off">
+        <label class="field grow">
+          <span>Поиск</span>
+          <input id="f-query" type="search" placeholder="Например: The Walking Dead" maxlength="80">
+        </label>
+        <label class="field">
+          <span>Жанр</span>
+          <select id="f-genre"></select>
+        </label>
+        <label class="field">
+          <span>Рейтинг от</span>
+          <select id="f-rating"></select>
+        </label>
+        <label class="field">
+          <span>Сортировка</span>
+          <select id="f-sort"></select>
+        </label>
+        <button type="button" id="f-reset" class="btn secondary">Сбросить</button>
+      </form>
+      <p id="catalog-info" class="info" aria-live="polite"></p>
+      <div id="catalog-grid" class="grid"></div>
+      <div id="catalog-state" class="state" aria-live="polite"></div>
+      <div id="catalog-pager" class="pager"></div>
+    </section>
+
+    <section id="view-mylist" class="view" hidden aria-label="Мой список"></section>
+    <section id="view-stats" class="view" hidden aria-label="Статистика"></section>
+  </main>
+
+  <dialog id="modal" aria-labelledby="modal-title">
+    <button type="button" class="modal-close" id="modal-close" aria-label="Закрыть">×</button>
+    <div class="modal-body"></div>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
